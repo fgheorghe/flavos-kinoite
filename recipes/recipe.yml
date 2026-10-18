@@ -62,6 +62,8 @@ modules:
         - zoxide           # aliased as 'cd' (via eval)
         - hyperfine
         - tealdeer         # aliased as 'help'
+        - krfb             # Screen sharing
+        - wayvnc           # Screen sharing
 
         # KWin MCP requirements.
         - libei
