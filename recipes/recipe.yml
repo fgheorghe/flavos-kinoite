@@ -64,6 +64,7 @@ modules:
         - tealdeer         # aliased as 'help'
         - krfb             # Screen sharing
         - wayvnc           # Screen sharing
+        - firefox
 
         # KWin MCP requirements.
         - libei
