@@ -65,6 +65,7 @@ modules:
         - krfb             # Screen sharing
         - wayvnc           # Screen sharing
         - firefox
+        - waypipe
 
         # KWin MCP requirements.
         - libei
