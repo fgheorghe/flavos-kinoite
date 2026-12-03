@@ -33,10 +33,11 @@ modules:
       copr:
         - atim/starship
         - atim/gping
-        - scottames/ghostty
+        - wezfurlong/wezterm-nightly
     install:
       packages:
         - mc
+        - wezterm
         - steam-devices
         - openrgb-udev-rules
         - lm_sensors      # For fan speeds and others
