@@ -35,9 +35,11 @@ modules:
         - atim/gping
         - wezfurlong/wezterm-nightly
         - deltacopy/darkly
+        - infinality/kwin-effects-better-blur-dx
     install:
       packages:
         - mc
+        - kwin-effects-better-blur-dx
         - darkly
         - wezterm
         - steam-devices
