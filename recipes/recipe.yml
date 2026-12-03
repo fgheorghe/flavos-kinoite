@@ -34,9 +34,11 @@ modules:
         - atim/starship
         - atim/gping
         - wezfurlong/wezterm-nightly
+        - deltacopy/darkly
     install:
       packages:
         - mc
+        - darkly
         - wezterm
         - steam-devices
         - openrgb-udev-rules
