@@ -71,6 +71,7 @@ modules:
         - wayvnc           # Screen sharing
         - firefox
         - waypipe
+        - yakuake
 
         # KWin MCP requirements.
         - libei
