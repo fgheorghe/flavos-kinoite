@@ -19,7 +19,7 @@ modules:
       - rd.driver.blacklist=nouveau
       - modprobe.blacklist=nouveau
       - initcall_blacklist=simpledrm_platform_driver_init
-      - "!amdgpu.dpm=0"
+      - amdgpu.dpm=0
   # - type: akmods
   #   install:
   #     - v4l2loopback
@@ -64,14 +64,16 @@ modules:
         - fd-find          # aliased as 'find'
         - bat              # aliased as 'cat'
         - eza              # aliased as 'ls', 'll', 'lt'
-        - zoxide           # aliased as 'cd' (via eval)
         - hyperfine
         - tealdeer         # aliased as 'help'
         - krfb             # Screen sharing
         - wayvnc           # Screen sharing
-        - firefox
         - waypipe
         - yakuake
+        - rustup                      # Rust toolchain installer (rustup default stable after install)
+        - make
+        - gcc                         # C compiler, required by rustc's linker (cc)
+        - glibc-devel                 # C runtime headers/libs for linking
 
         # KWin MCP requirements.
         - libei
@@ -142,6 +144,14 @@ modules:
       enabled:
         - podman.socket
         - sshd.service
+      disabled:
+        - NetworkManager-wait-online.service   # blocked boot ~34s waiting for network
+        - qemu-guest-agent.service             # physical hardware, not a VM
+        - iscsi-onboot.service
+        - iscsi-starter.service
+        - mdmonitor.service                    # no software RAID
+        - mcelog.service                       # deprecated, kernel handles MCE now
+        - ModemManager.service                 # no modem hardware
 
   - type: default-flatpaks
     configurations:
@@ -163,9 +173,24 @@ modules:
           - org.kde.krita
           - md.obsidian.Obsidian
           - io.github.nokse22.Exhibit
-          - md.obsidian.Obsidian
           - com.moonlight_stream.Moonlight
           - org.qbittorrent.qBittorrent
+          - com.bambulab.BambuStudio
+          - com.orcaslicer.OrcaSlicer
+          - org.freecad.FreeCAD
+          - com.obsproject.Studio
+          - org.remmina.Remmina
+          - io.httpie.Httpie
+          - rest.insomnia.Insomnia
+          - net.kvirc.KVIrc
+          - com.rtosta.zapzap
+          - io.github.aandrew_me.ytdn
+          - org.onlyoffice.desktopeditors
+          - org.cubocore.CorePDF
+          - org.xfce.ristretto
+          - app.fotema.Fotema
+          - net.openra.OpenRA
+          - org.shotcut.Shotcut
 
       - scope: user # Also add Flathub user repo, but no user packages
 
