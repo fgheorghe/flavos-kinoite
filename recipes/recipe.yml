@@ -29,7 +29,6 @@ modules:
       IMAGE_NAME: flavos-kinoite-open   # selects the open-driver repo (required for RTX 50xx Blackwell)
     scripts:
       - installnvidia.sh
-      - signmodules.sh
 
   - type: files
     files:
