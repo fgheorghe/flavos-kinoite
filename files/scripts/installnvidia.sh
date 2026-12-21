@@ -52,7 +52,8 @@ dnf install -y --setopt=install_weak_deps=False \
 echo "Installing kmod..."
 akmods --force --kernels "${KERNEL_VERSION}" --kmod "nvidia"
 
-mv /usr/sbin/akmodsbuild.backup /usr/sbin/akmodsbuild
+# NOTE: akmodsbuild is intentionally NOT restored yet - the extra packages below may pull
+# in akmod-nvidia, whose %post would fail against the unpatched tool in a build container.
 
 # Depends on word splitting
 # shellcheck disable=SC2086
@@ -100,6 +101,8 @@ dnf -y --setopt=install_weak_deps=False install \
     --enable-repo="${nvidia_repo}" \
     "${nvidia_packages_list[@]}"
 
+mv /usr/sbin/akmodsbuild.backup /usr/sbin/akmodsbuild
+
 kmod_version=$(rpm -qa | grep akmod-nvidia | awk -F':' '{print $(NF)}' | awk -F'-' '{print $(NF-1)}')
 negativo_version=$(rpm -qa | grep nvidia-modprobe | awk -F':' '{print $(NF)}' | awk -F'-' '{print $(NF-1)}')
 
@@ -117,7 +120,9 @@ semodule -i nvidia-container.pp
 ##################################
 # Cleanup
 ##################################
-dnf -y remove akmod-nvidia akmods kernel-devel kernel-headers
+for pkg in akmod-nvidia akmods kernel-devel kernel-headers; do
+    rpm -q "$pkg" >/dev/null 2>&1 && dnf -y remove "$pkg"
+done
 
 rm -f nvidia-container.pp
 rm -f /etc/yum.repos.d/nvidia-container-toolkit.repo
