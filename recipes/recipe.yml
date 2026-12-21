@@ -147,8 +147,6 @@ modules:
       disabled:
         - NetworkManager-wait-online.service   # blocked boot ~34s waiting for network
         - qemu-guest-agent.service             # physical hardware, not a VM
-        - iscsi-onboot.service
-        - iscsi-starter.service
         - mdmonitor.service                    # no software RAID
         - mcelog.service                       # deprecated, kernel handles MCE now
         - ModemManager.service                 # no modem hardware
