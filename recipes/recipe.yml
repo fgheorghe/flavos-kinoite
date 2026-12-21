@@ -6,8 +6,8 @@ name: flavos-kinoite
 description: Flav's Kinoite spin.
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/kinoite-nvidia
-image-version: 44
+base-image: ghcr.io/ublue-os/kinoite-main
+image-version: 45
 
 # module configuration, executed in order
 # you can include multiple instances of the same module
@@ -16,13 +16,37 @@ modules:
     kargs:
       - amdgpu.gfxoff=0
       - nvidia-drm.modeset=1
+      - nvidia-drm.fbdev=1
       - rd.driver.blacklist=nouveau
       - modprobe.blacklist=nouveau
       - initcall_blacklist=simpledrm_platform_driver_init
       - amdgpu.dpm=0
-  # - type: akmods
-  #   install:
-  #     - v4l2loopback
+  # NVIDIA drivers (kinoite-nvidia is retired upstream; this is the BlueBuild
+  # base-images approach: build the kmod from negativo17 sources at image-build
+  # time, sign it with the akmods MOK key, and ship the userspace driver bits).
+  - type: script
+    env:
+      IMAGE_NAME: flavos-kinoite-open   # selects the open-driver repo (required for RTX 50xx Blackwell)
+      PUBLIC_KEY_DER_PATH: /etc/pki/akmods/certs/akmods-blue-build.der
+    secrets:
+      - type: file
+        source: ./MOK.priv
+        mount:
+          type: file
+          destination: /tmp/certs/private_key.priv
+    scripts:
+      - installnvidia.sh
+
+  - type: files
+    files:
+      - source: nvidia
+        destination: /
+
+  - type: script
+    snippets:
+      - cp /usr/lib/modprobe.d/nvidia-modeset.conf /etc/modprobe.d/nvidia-modeset.conf
+      - sed -i 's/omit_drivers/force_drivers/g' /usr/lib/dracut/dracut.conf.d/99-nvidia.conf
+      - sed -i 's/ nvidia / i915 amdgpu nvidia /g' /usr/lib/dracut/dracut.conf.d/99-nvidia.conf
   - type: files
     files:
       - source: system
