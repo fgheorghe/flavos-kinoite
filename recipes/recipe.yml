@@ -7,7 +7,7 @@ description: Flav's Kinoite spin.
 
 # the base image to build on top of (FROM) and the version tag to use
 base-image: ghcr.io/ublue-os/kinoite-nvidia
-image-version: 44
+image-version: 45
 
 # module configuration, executed in order
 # you can include multiple instances of the same module
@@ -19,7 +19,7 @@ modules:
       - rd.driver.blacklist=nouveau
       - modprobe.blacklist=nouveau
       - initcall_blacklist=simpledrm_platform_driver_init
-      - "!amdgpu.dpm=0"
+      - amdgpu.dpm=0
   # - type: akmods
   #   install:
   #     - v4l2loopback
@@ -69,7 +69,6 @@ modules:
         - tealdeer         # aliased as 'help'
         - krfb             # Screen sharing
         - wayvnc           # Screen sharing
-        - firefox
         - waypipe
         - yakuake
         - rustup                      # Rust toolchain installer (rustup default stable after install)
@@ -175,9 +174,24 @@ modules:
           - org.kde.krita
           - md.obsidian.Obsidian
           - io.github.nokse22.Exhibit
-          - md.obsidian.Obsidian
           - com.moonlight_stream.Moonlight
           - org.qbittorrent.qBittorrent
+          - com.bambulab.BambuStudio
+          - com.orcaslicer.OrcaSlicer
+          - org.freecad.FreeCAD
+          - com.obsproject.Studio
+          - org.remmina.Remmina
+          - io.httpie.Httpie
+          - rest.insomnia.Insomnia
+          - net.kvirc.KVIrc
+          - com.rtosta.zapzap
+          - io.github.aandrew_me.ytdn
+          - org.onlyoffice.desktopeditors
+          - org.cubocore.CorePDF
+          - org.xfce.ristretto
+          - app.fotema.Fotema
+          - net.openra.OpenRA
+          - org.shotcut.Shotcut
 
       - scope: user # Also add Flathub user repo, but no user packages
 
