@@ -22,3 +22,28 @@ systemctl reboot
 
 See this for grub updates:
 https://www.reddit.com/r/Bazzite/comments/1iaxbow/comment/m9m15hx/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
+
+NVIDIA kargs after rpm-ostree rebase (F45+):
+The recipe's kargs module writes to /usr/lib/bootc/kargs.d/ which is only read
+by bootc-based systems. When upgrading via rpm-ostree (non-bootc), the nouveau
+blacklist and nvidia-drm kargs are NOT applied automatically. After rebasing to
+a new image, re-apply them manually:
+
+sudo rpm-ostree kargs \
+  --append-if-missing=rd.driver.blacklist=nouveau \
+  --append-if-missing=modprobe.blacklist=nouveau \
+  --append-if-missing=nvidia-drm.modeset=1 \
+  --append-if-missing=nvidia-drm.fbdev=1 \
+  --append-if-missing=initcall_blacklist=simpledrm_platform_driver_init
+sudo systemctl reboot
+
+Verify with: lsmod | grep nouveau (should be empty) and nvidia-smi.
+
+NVIDIA driver install approach (F45+):
+kinoite-nvidia is retired upstream (ublue-os/main#927). We use kinoite-main as
+base and build the open kmod at image-build time via files/scripts/installnvidia.sh
+(BlueBuild base-images approach). This requires:
+- IMAGE_NAME env containing "open" to select the fedora-nvidia repo (RTX 50xx needs open modules)
+- signmodules.sh is called conditionally by installnvidia.sh only when MOK.priv secret exists
+- Do NOT list signmodules.sh in the recipe's scripts: array (blue-build runs each listed script
+  standalone; signmodules.sh requires args/env that only exist when called from installnvidia.sh)
