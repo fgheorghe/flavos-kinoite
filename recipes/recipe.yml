@@ -29,6 +29,7 @@ modules:
       IMAGE_NAME: flavos-kinoite-open   # selects the open-driver repo (required for RTX 50xx Blackwell)
     scripts:
       - installnvidia.sh
+      - signmodules.sh
 
   - type: files
     files:
@@ -67,7 +68,6 @@ modules:
         - cool-retro-term
         - duf              # aliased as 'df'
         - jq
-        - procs            # aliased as 'ps'
         - gping
         - dua-cli          # aliased as 'du'
         - podman-compose
@@ -82,7 +82,6 @@ modules:
         - bat              # aliased as 'cat'
         - eza              # aliased as 'ls', 'll', 'lt'
         - hyperfine
-        - tealdeer         # aliased as 'help'
         - krfb             # Screen sharing
         - wayvnc           # Screen sharing
         - waypipe
