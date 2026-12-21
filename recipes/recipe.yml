@@ -72,6 +72,10 @@ modules:
         - firefox
         - waypipe
         - yakuake
+        - rustup                      # Rust toolchain installer (rustup default stable after install)
+        - make
+        - gcc                         # C compiler, required by rustc's linker (cc)
+        - glibc-devel                 # C runtime headers/libs for linking
 
         # KWin MCP requirements.
         - libei
@@ -142,6 +146,14 @@ modules:
       enabled:
         - podman.socket
         - sshd.service
+      disabled:
+        - NetworkManager-wait-online.service   # blocked boot ~34s waiting for network
+        - qemu-guest-agent.service             # physical hardware, not a VM
+        - iscsi-onboot.service
+        - iscsi-starter.service
+        - mdmonitor.service                    # no software RAID
+        - mcelog.service                       # deprecated, kernel handles MCE now
+        - ModemManager.service                 # no modem hardware
 
   - type: default-flatpaks
     configurations:
