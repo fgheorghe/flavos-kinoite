@@ -107,10 +107,6 @@ modules:
         # # Kernel akmods
         # - akmod-openrgb.x86_64
         # - akmod-ryzen-smu.x86_64
-    remove:
-      packages:
-        - firefox
-        - firefox-langpacks
 
   # Various Python versions.
   - type: dnf
